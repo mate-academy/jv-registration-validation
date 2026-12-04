@@ -16,23 +16,23 @@ public class RegistrationServiceImpl implements RegistrationService {
     public User register(User user) {
 
         if (user == null) {
-            throw new RegistrationException("User nie może być null");
+            throw new RegistrationException("User cannot be null");
         }
 
         if (user.getLogin() == null || user.getLogin().length() < MIN_LENGTH) {
-            throw new RegistrationException("Login musi mieć przynajmniej 6 znaków");
+            throw new RegistrationException("The login must be at least 6 characters long");
         }
 
         if (user.getPassword() == null || user.getPassword().length() < MIN_LENGTH) {
-            throw new RegistrationException("Hasło musi mieć przynajmniej 6 znaków");
+            throw new RegistrationException("The password must be at least 6 characters long");
         }
 
         if (user.getAge() == null || user.getAge() < MIN_AGE) {
-            throw new RegistrationException("Wiek użytkownika musi wynosić przynajmniej 18 lat");
+            throw new RegistrationException("The user must be at least 18 years old.");
         }
 
         if (storageDao.get(user.getLogin()) != null) {
-            throw new RegistrationException("Użytkownik o takim loginie już istnieje");
+            throw new RegistrationException("A user with this login already exists");
         }
 
         storageDao.add(user);
