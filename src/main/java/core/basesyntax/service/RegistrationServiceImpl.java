@@ -21,18 +21,20 @@ public class RegistrationServiceImpl implements RegistrationService {
         if (user.getLogin() == null
                 || user.getLogin().length() < MIN_LENGTH) {
             throw new RegistrationException(
-                    "The login must be at least 6 characters long");
+                    "The login must be at least " + MIN_LENGTH
+                            + " characters long");
         }
 
         if (user.getPassword() == null
                 || user.getPassword().length() < MIN_LENGTH) {
             throw new RegistrationException(
-                    "The password must be at least 6 characters long");
+                    "The password must be at least " + MIN_LENGTH
+                            + " characters long");
         }
 
         if (user.getAge() == null || user.getAge() < MIN_AGE) {
             throw new RegistrationException(
-                    "The user must be at least 18 years old.");
+                    "The user must be at least " + MIN_AGE + " years old.");
         }
 
         if (storageDao.get(user.getLogin()) != null) {

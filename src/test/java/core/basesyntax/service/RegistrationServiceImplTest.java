@@ -236,14 +236,16 @@ class RegistrationServiceImplTest {
 
     @Test
     void register_userAlreadyExists_notOk() {
-        User user = createUser(
+        User existingUser = createUser(
                 DUPLICATE_LOGIN, VALID_PASSWORD, VALID_AGE);
+        Storage.people.add(existingUser);
 
-        Storage.people.add(user);
+        User newUser = createUser(
+                DUPLICATE_LOGIN, VALID_PASSWORD, VALID_AGE);
 
         RegistrationException exception = assertThrows(
                 RegistrationException.class,
-                () -> registrationService.register(user)
+                () -> registrationService.register(newUser)
         );
 
         assertEquals(DUPLICATE_LOGIN_MESSAGE, exception.getMessage());
