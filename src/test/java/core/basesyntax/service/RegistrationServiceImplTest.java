@@ -14,6 +14,22 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class RegistrationServiceImplTest {
+    private static final String MIN_LOGIN = "123456";
+    private static final String MIN_PASSWORD = "123456";
+    private static final int MIN_AGE = 18;
+    private static final String SHORT_LOGIN = "12345";
+    private static final String SHORT_PASSWORD = "12345";
+    private static final int UNDERAGE = 17;
+    private static final String LOGIN_EIGHT_CHARS = "12345678";
+    private static final String PASSWORD_EIGHT_CHARS = "12345678";
+    private static final String THREE_CHAR_LOGIN = "123";
+    private static final String THREE_CHAR_PASSWORD = "123";
+    private static final int ZERO_AGE = 0;
+    private static final int NEGATIVE_AGE = -1;
+    private static final String VALID_LOGIN = "Aura12345";
+    private static final String VALID_PASSWORD = "1234567";
+    private static final int VALID_AGE = 23;
+
     private static RegistrationServiceImpl registrationService;
     private final StorageDao storageDao = new StorageDaoImpl();
 
@@ -44,7 +60,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_eightCharLogin_ok() {
         User user = createValidUser();
-        user.setLogin("12345678");
+        user.setLogin(LOGIN_EIGHT_CHARS);
         User actual = registrationService.register(user);
         assertNotNull(actual);
         assertEquals(user, actual);
@@ -54,7 +70,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_eightCharPassword_ok() {
         User user = createValidUser();
-        user.setPassword("12345678");
+        user.setPassword(PASSWORD_EIGHT_CHARS);
         User actual = registrationService.register(user);
         assertNotNull(actual);
         assertEquals(user, actual);
@@ -64,9 +80,9 @@ class RegistrationServiceImplTest {
     @Test
     void register_minValues_ok() {
         User user = new User();
-        user.setLogin("123456");
-        user.setPassword("123456");
-        user.setAge(18);
+        user.setLogin(MIN_LOGIN);
+        user.setPassword(MIN_PASSWORD);
+        user.setAge(MIN_AGE);
 
         User actual = registrationService.register(user);
         assertNotNull(actual);
@@ -77,7 +93,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_minAge_ok() {
         User user = createValidUser();
-        user.setAge(18);
+        user.setAge(MIN_AGE);
         User actual = registrationService.register(user);
         assertNotNull(actual);
         assertEquals(user, actual);
@@ -87,7 +103,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_minLogin_ok() {
         User user = createValidUser();
-        user.setLogin("123456");
+        user.setLogin(MIN_LOGIN);
         User actual = registrationService.register(user);
         assertNotNull(actual);
         assertEquals(user, actual);
@@ -97,7 +113,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_minPassword_ok() {
         User user = createValidUser();
-        user.setPassword("123456");
+        user.setPassword(MIN_PASSWORD);
         User actual = registrationService.register(user);
         assertNotNull(actual);
         assertEquals(user, actual);
@@ -110,7 +126,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_threeCharLogin_notOk() {
         User user = createValidUser();
-        user.setLogin("123");
+        user.setLogin(THREE_CHAR_LOGIN);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -118,7 +134,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_threeCharPassword_notOk() {
         User user = createValidUser();
-        user.setPassword("123");
+        user.setPassword(THREE_CHAR_PASSWORD);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -184,7 +200,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_zeroAge_notOk() {
         User user = createValidUser();
-        user.setAge(0);
+        user.setAge(ZERO_AGE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -192,7 +208,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_negativeAge_notOk() {
         User user = createValidUser();
-        user.setAge(-1);
+        user.setAge(NEGATIVE_AGE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -200,7 +216,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_underAge_notOk() {
         User user = createValidUser();
-        user.setAge(17);
+        user.setAge(UNDERAGE);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -208,7 +224,7 @@ class RegistrationServiceImplTest {
     @Test
     void register_shortPassword_notOk() {
         User user = createValidUser();
-        user.setPassword("12345");
+        user.setPassword(SHORT_PASSWORD);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
@@ -216,16 +232,16 @@ class RegistrationServiceImplTest {
     @Test
     void register_shortLogin_notOk() {
         User user = createValidUser();
-        user.setLogin("12345");
+        user.setLogin(SHORT_LOGIN);
         assertThrows(RegistrationException.class,
                 () -> registrationService.register(user));
     }
 
     private User createValidUser() {
         User user = new User();
-        user.setLogin("Aura12345");
-        user.setPassword("1234567");
-        user.setAge(23);
+        user.setLogin(VALID_LOGIN);
+        user.setPassword(VALID_PASSWORD);
+        user.setAge(VALID_AGE);
 
         return user;
     }
